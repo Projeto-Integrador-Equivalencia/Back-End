@@ -1,4 +1,6 @@
 import { Request, Response } from 'express';
+import path from 'path';
+import fs from 'fs';
 import { AddObservationService } from '../services/request/AddObservationService';
 import { CancelRequestService } from '../services/request/CancelRequestService';
 import { CheckDuplicityService } from '../services/request/CheckDuplicityService';
@@ -331,6 +333,32 @@ export class RequestController {
     } catch (error: any) {
       return res.status(400).json({
         error: error.message,
+      });
+    }
+  }
+
+  async downloadFile(req: Request, res: Response): Promise<Response | void> {
+    try{
+      const { filename } = req.params;
+
+      const sanitizedFilename = path.basename(filename);
+      const filePath = path.join(__dirname, '..', '..','uploads',sanitizedFilename);
+
+      if(!fs.existsSync(filePath)){
+        return res.status(404).json({
+          message: 'Arquivo não encontrado.',
+        });
+      }
+
+      const originalName = sanitizedFilename.replace(/^[a-f0-9]+-/, '');
+
+      res.setHeader('Content-Disposition', `attachment; filename="${originalName}`);
+      res.setHeader('Content-Type', 'application/octet-stream');
+
+      return res.sendFile(filePath);
+    } catch (error: any){
+      return res.status(500).json({
+        message: error.message || 'Erro ao baixar o arquivo',
       });
     }
   }
