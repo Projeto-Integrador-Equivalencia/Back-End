@@ -11,11 +11,14 @@ import equivalencyRouter from './routes/equivalency.routes';
 import advisorCourseRouter from './routes/advisorController.routes';
 import requestRouter from './routes/request.routes';
 import authRouter from './routes/auth.routes';
+import path from 'path';
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 app.use('/students', studentRouter);

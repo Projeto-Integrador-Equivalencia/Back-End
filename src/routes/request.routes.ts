@@ -461,5 +461,31 @@ requestRoutes.patch(
   (req, res) => requestController.assignAdvisor(req, res),
 );
 
+/**
+ *  @swagger
+ *  /requests/uploads/{filename}:
+ *    get:
+ *      tags:
+ *        - Request
+ *      summary: Download a file attached to a request.
+ *      parameters:
+ *        - in: path
+ *          name: filename
+ *          schema:
+ *            type: string
+ *          required: true
+ *          description: File name with hash prefix
+ *      responses:
+ *        '200':
+ *          description: File downloaded successfully
+ *        '400':
+ *          description: File not found
+ *        '500':
+ *          description: Internal server error
+ */
+requestRoutes.get('/uploads/:filename', (req, res) =>
+  requestController.downloadFile(req, res),
+);
+
 export default requestRoutes;
 
