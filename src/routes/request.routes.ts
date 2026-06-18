@@ -167,7 +167,7 @@ requestRoutes.get('/:id', authMiddleware, (req, res) =>
  *       '500':
  *         description: internal server error
  */
-requestRoutes.get('/student/:studentid', authMiddleware, (req, res) =>
+requestRoutes.get('/student/:studentId', authMiddleware, (req, res) =>
   requestController.findByStudent(req, res),
 );
 
